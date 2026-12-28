@@ -121,5 +121,16 @@
     return Math.hypot(x, y) * 3958.8;
   }
 
-  globalThis.WX = { HOUR, TZ, SOURCES, WET, ok, cToF, mmToIn, kmhToMph, msToMph, paToInHg, median, combine, at, interp, dayKey, daily, agreement, condition, nextWet, moon, miles };
+  // Which forecast minutes of a model run lie ahead of now, up to `hours`.
+  // HRRR images come every 15 minutes, to 18 hours after the run starts.
+  function futureSteps(run, now, hours) {
+    const out = [], Q = 15 * 60e3;
+    for (let t = Math.ceil((now + Q) / (HOUR / 2)) * HOUR / 2; t <= now + hours * HOUR; t += t < now + 6 * HOUR || t % HOUR ? HOUR / 2 : HOUR) {
+      const minute = (t - run.t) / 60e3;
+      if (minute >= 0 && minute <= 1080) out.push({ t, minute });
+    }
+    return out;
+  }
+
+  globalThis.WX = { futureSteps, HOUR, TZ, SOURCES, WET, ok, cToF, mmToIn, kmhToMph, msToMph, paToInHg, median, combine, at, interp, dayKey, daily, agreement, condition, nextWet, moon, miles };
 })();

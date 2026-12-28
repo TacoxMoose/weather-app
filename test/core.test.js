@@ -47,6 +47,13 @@ test('rain is announced only when half the independent sources agree', () => {
   assert.equal(nextWet({ nws: s(0), gfs: s(.1), icon: s(0) }, T0, 1), null);
   assert.equal(nextWet({ nws: s(.05), gfs: s(.1), icon: s(0) }, T0, 1).wet, 2);
 });
+test('future radar starts after now, stays in the run, and labels match the images', () => {
+  const run = { t: T0 }, now = T0 + 2.2 * HOUR, six = WX.futureSteps(run, now, 6), all = WX.futureSteps(run, now, 18);
+  assert.equal(six[0].t, T0 + 2.5 * HOUR); assert.equal(six[0].minute, 150);
+  assert.ok(six.every(s => s.t > now && s.t <= now + 6 * HOUR && s.minute % 15 === 0));
+  assert.equal(all.at(-1).minute, 1080);
+  assert.deepEqual(WX.futureSteps({ t: now - 30 * HOUR }, now, 6), []);
+});
 test('interpolation and moon phase', () => {
   assert.equal(interp(new Map([[T0, { temp: 40 }], [T0 + HOUR, { temp: 50 }]]), T0 + HOUR / 2, 'temp'), 45);
   assert.equal(moon(Date.parse('2026-12-24T01:28:00Z')).name, 'Full moon');

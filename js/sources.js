@@ -138,5 +138,12 @@
   const alertsRegion = async () => (await getJSON(`${NWS}/alerts/active?area=DC,MD,VA`)).features;
   const rainviewer = () => getJSON('https://api.rainviewer.com/public/weather-maps.json');
 
-  WX.src = { models, extras, air, met, nws, stations, alertsHere, alertsRegion, rainviewer, parseModels, parseMet, parseNws, parseObs };
+  // The last image of a run is published last, so its run is known to be complete.
+  async function hrrr() {
+    const j = await getJSON('https://mesonet.agron.iastate.edu/data/gis/images/4326/hrrr/refd_1080.json'), t = Date.parse(j.model_init_utc);
+    if (!ok(t)) throw new Error('unexpected reply');
+    return { t, stamp: new Date(t).toISOString().replace(/\D/g, '').slice(0, 12) };
+  }
+
+  WX.src = { hrrr, models, extras, air, met, nws, stations, alertsHere, alertsRegion, rainviewer, parseModels, parseMet, parseNws, parseObs };
 })();

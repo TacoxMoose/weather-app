@@ -47,14 +47,15 @@
     <p>Click anywhere on the map to get the forecast for that spot.</p>
   </div>
   <div class="ctl" role="group" aria-label="Map layer" id="layers"></div>
-  <div id="map"></div>
+  <div class="mapbox"><div id="map"></div><p id="badge" hidden></p></div>
   <div class="play" id="play">
     <button id="playBtn" type="button">Play</button>
-    <input id="frame" type="range" min="0" max="0" value="0" aria-label="Radar time">
+    <div class="line"><input id="frame" type="range" min="0" max="0" value="0" aria-label="Radar time"><div id="split" aria-hidden="true"></div></div>
     <output id="frameLabel" for="frame"></output>
   </div>
   <div class="under">
     <div id="legend"></div>
+    <label id="aheadWrap">Look ahead <select id="ahead"><option value="0">Off</option><option value="6" selected>6 hours</option><option value="18">18 hours</option></select></label>
     <label><input type="checkbox" id="showAlerts" checked> Alert areas</label>
     <label><input type="checkbox" id="showStations" checked> Station temperatures</label>
   </div>

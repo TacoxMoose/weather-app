@@ -20,6 +20,7 @@ It is a static site with no build step, so GitHub Pages can host it as is.
 | Open-Meteo | US (HRRR/GFS), European, German, Canadian and UK models; air quality, UV, sun times, past rain |
 | MET Norway | Short-range forecast |
 | Iowa Environmental Mesonet | US radar loop, rainfall totals |
+| NOAA HRRR model (through Iowa Mesonet) | Future radar, up to 18 hours ahead |
 | RainViewer | Second radar loop |
 | NASA GIBS | GOES-East satellite |
 | USGS The National Map | Background map |
