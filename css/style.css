@@ -35,6 +35,8 @@ summary{cursor:pointer;padding-block:6px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 [aria-pressed=true]{background:var(--sky);color:#fff;border-color:var(--sky)}
 #map{height:clamp(360px,62vh,640px);border-radius:10px;background:var(--tint);z-index:0}
+.base{filter:grayscale(.75) brightness(1.04)}
+@media(prefers-color-scheme:dark){.base{filter:grayscale(1) invert(.9) brightness(.8)}}
 .play{display:flex;gap:12px;align-items:center;margin-top:12px}.play input{flex:1;height:44px;accent-color:var(--series)}
 #playBtn{width:86px}#frameLabel{width:9.5em;font-variant-numeric:tabular-nums;text-align:right}
 .under{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:8px;color:var(--soft)}

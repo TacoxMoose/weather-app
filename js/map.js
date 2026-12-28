@@ -41,7 +41,7 @@
     active = id;
     clear();
     document.querySelectorAll('#layers button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === id));
-    $('legend').innerHTML = LEGEND[L0.legend] || (id === 'sat' ? 'Cloud cover from the GOES-East satellite.' : 'Radar-based estimate. Brighter colours mean more rain.');
+    $('legend').innerHTML = LEGEND[L0.legend] || (id === 'sat' ? 'Cloud cover from the GOES-East satellite.' : 'Radar-based estimate. Blue is the least, then green and yellow, with orange and red the most.');
     $('play').hidden = !!L0.tile;
     $('play').style.display = L0.tile ? 'none' : '';
     if (L0.tile) {
@@ -83,10 +83,8 @@
   function init(place, onPick) {
     if (!globalThis.L) { $('map').textContent = 'The map library did not load.'; return; }
     map = L.map('map', { minZoom: 5, maxZoom: 13 }).setView([place.lat, place.lon], 8);
-    const dark = matchMedia('(prefers-color-scheme: dark)');
-    const base = () => `https://{s}.basemaps.cartocdn.com/${dark.matches ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`;
-    const b = L.tileLayer(base(), { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map);
-    dark.addEventListener('change', () => b.setUrl(base()));
+    // USGS public map: no key. The map stops at the zoom these tiles reach.
+    L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}', { className: 'base', maxZoom: 13, attribution: 'Map: <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS The National Map</a>' }).addTo(map);
     alertLayer = L.layerGroup().addTo(map); stationLayer = L.layerGroup().addTo(map);
     me = L.circleMarker([place.lat, place.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#d6127e', fillOpacity: 1 }).addTo(map);
     map.on('click', e => onPick(+e.latlng.lat.toFixed(4), +e.latlng.wrap().lng.toFixed(4)));

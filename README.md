@@ -22,6 +22,7 @@ It is a static site with no build step, so GitHub Pages can host it as is.
 | Iowa Environmental Mesonet | US radar loop, rainfall totals |
 | RainViewer | Second radar loop |
 | NASA GIBS | GOES-East satellite |
+| USGS The National Map | Background map |
 
 - The combined forecast is the **median**, so one outlier can't drag it. The lowest and highest source are always shown.
 - MET Norway builds on the European model outside the Nordics, so those two share one vote.
