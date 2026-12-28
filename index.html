@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMV weather desk</title>
+<meta name="description" content="Radar, rainfall, forecasts and alerts for DC, Maryland and Virginia, compared across several independent weather sources.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="band top">
+    <div class="bar">
+      <h1>DMV weather desk</h1>
+      <div class="pick">
+        <label for="place">Location</label>
+        <select id="place"></select>
+        <button id="locate" type="button">Use my location</button>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+    </div>
+    <p id="notice" role="status" hidden></p>
+    <div class="now">
+      <div class="big">
+        <div id="nowIcon" aria-hidden="true"></div>
+        <div>
+          <p id="nowTemp">--</p>
+          <p id="nowText">Loading current conditions</p>
+        </div>
+      </div>
+      <div class="say">
+        <p id="headline"></p>
+        <p id="nowSource"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="alerts" class="band" aria-label="Weather alerts" hidden></section>
+
+<main>
+<section class="band" aria-labelledby="mapH">
+  <div class="head">
+    <h2 id="mapH">Radar and rainfall map</h2>
+    <p>Click anywhere on the map to get the forecast for that spot.</p>
+  </div>
+  <div class="ctl" role="group" aria-label="Map layer" id="layers"></div>
+  <div id="map"></div>
+  <div class="play" id="play">
+    <button id="playBtn" type="button">Play</button>
+    <input id="frame" type="range" min="0" max="0" value="0" aria-label="Radar time">
+    <output id="frameLabel" for="frame"></output>
+  </div>
+  <div class="under">
+    <div id="legend"></div>
+    <label><input type="checkbox" id="showAlerts" checked> Alert areas</label>
+    <label><input type="checkbox" id="showStations" checked> Station temperatures</label>
+  </div>
+</section>
+
+<section class="band tint" aria-labelledby="hourH">
+  <div class="head">
+    <h2 id="hourH">Next 48 hours</h2>
+    <p id="hourNote"></p>
+  </div>
+  <div class="ctl" role="group" aria-label="Chart measure" id="metrics"></div>
+  <div id="hourChart" class="chart"></div>
+  <details><summary>Show every source as a table</summary><div class="scroll" id="hourTable"></div></details>
+</section>
+
+<section class="band" aria-labelledby="dayH">
+  <div class="head">
+    <h2 id="dayH">Seven days</h2>
+    <p>Select a day to see what each source predicts.</p>
+  </div>
+  <div id="days"></div>
+</section>
+
+<section class="band tint" aria-labelledby="truthH">
+  <div class="head">
+    <h2 id="truthH">Ground truth</h2>
+    <p>Thermometers and gauges at nearby stations, and how close each forecast is to them right now.</p>
+  </div>
+  <div class="two">
+    <div><h3>Measured nearby</h3><div class="scroll" id="stations"></div></div>
+    <div><h3>Forecast temperature against measured</h3><div id="score"></div></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="moreH">
+  <div class="head"><h2 id="moreH">Conditions in detail</h2></div>
+  <dl id="tiles"></dl>
+  <div class="two">
+    <div><h3>Rain over the past seven days</h3><div id="pastRain" class="chart small"></div><p class="fine">Model estimate from Open-Meteo, not a gauge reading.</p></div>
+    <div><h3>National Weather Service forecast</h3><div id="nwsText"></div></div>
+  </div>
+</section>
+
+<section class="band tint" aria-labelledby="srcH">
+  <div class="head"><h2 id="srcH">Where the numbers come from</h2><p id="updated"></p></div>
+  <div class="scroll" id="sources"></div>
+  <p class="fine">The combined value is the median, so one source that is far off can't drag it. MET Norway builds on the European model outside the Nordics, so those two share one vote. For warnings that affect your safety, rely on <a href="https://www.weather.gov/lwx/">weather.gov/lwx</a>.</p>
+</section>
+</main>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/core.js"></script>
+<script src="js/sources.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
