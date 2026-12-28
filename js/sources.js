@@ -6,7 +6,7 @@
 
   async function getJSON(url) {
     const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    if (!r.ok) throw new Error(r.status === 429 ? 'Free daily or hourly limit reached, try later' : `HTTP ${r.status}`);
     return r.json();
   }
 

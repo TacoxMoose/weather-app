@@ -128,7 +128,7 @@
 <span><b>${r.k === today ? 'Today' : dow(r.t)}</b><small>${md(r.t)}</small></span>${icon(c)}
 <span class="hl"><span>${r.lo ? deg(r.lo.value) : ''}</span><span class="track"><i style="left:${pct((r.lo || r.hi).value)}%;right:${100 - pct(r.hi.value)}%"></i></span><b>${deg(r.hi.value)}</b></span>
 <span>${r.pop ? `${Math.round(r.pop.value)}% chance` : 'Chance n/a'}<small>${snowy ? `${r.snow.value.toFixed(1)} in snow` : r.precip ? `${inch(r.precip.value)} rain` : ''}</small></span>
-<span>${agreement(r.hi)}<small>Highs from ${deg(r.hi.min)} to ${deg(r.hi.max)}</small></span></summary>
+<span>${agreement(r.hi)}<small>${r.hi.n > 1 ? `Highs from ${deg(r.hi.min)} to ${deg(r.hi.max)}` : 'One source'}</small></span></summary>
 <div class="scroll"><table><thead><tr><th>Source</th><th>High</th><th>Low</th><th>Chance</th><th>Rain</th><th>Snow</th><th>Top wind</th></tr></thead><tbody>${src.map(s => { const d = by[s.id][r.k]; return `<tr><td>${s.name}</td><td>${deg(d.hi)}</td><td>${deg(d.lo)}</td><td>${ok(d.pop) ? Math.round(d.pop) + '%' : 'n/a'}</td><td>${inch(d.precip)}</td><td>${ok(d.snow) ? d.snow.toFixed(1) + ' in' : 'n/a'}</td><td>${ok(d.wind) ? Math.round(d.wind) + ' mph' : 'n/a'}</td></tr>`; }).join('')}</tbody></table></div></details>`;
     }).join('');
   }
